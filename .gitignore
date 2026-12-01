@@ -15,3 +15,7 @@ dist/
 # Configurações locais do editor
 .vscode/
 .idea/
+
+# Pasta local de montagem da entrega (vai no ZIP, nao no Git)
+entrega_AV04/
+*.zip

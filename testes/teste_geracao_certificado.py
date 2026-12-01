@@ -2,6 +2,7 @@
 import importlib
 import importlib.util
 import sqlite3
+from contextlib import closing
 import tempfile
 import unittest
 from pathlib import Path
@@ -20,7 +21,7 @@ class TesteMinutaCertificado(unittest.TestCase):
         ddl = ARQUIVO_SQL.read_text(encoding="utf-8").split(
             "-- DADOS INICIAIS DE TESTE", 1
         )[0]
-        with sqlite3.connect(self.banco) as conexao:
+        with closing(sqlite3.connect(self.banco)) as conexao, conexao:
             conexao.executescript(ddl)
         resumo = modulo.importar_csv(ARQUIVO_CSV, self.banco)
         self.assertEqual((resumo["importadas"], resumo["rejeitadas"]), (2, 0))
@@ -56,13 +57,13 @@ class TesteMinutaCertificado(unittest.TestCase):
     def test_consulta_inexistente_e_divergencia_de_dados(self):
         with self.assertRaisesRegex(ValueError, "Nenhuma medição"):
             modulo.consultar_calibracao(self.banco, "TAG-AUSENTE", "OS-AV04-001")
-        with sqlite3.connect(self.banco) as conexao:
+        with closing(sqlite3.connect(self.banco)) as conexao, conexao:
             conexao.execute("UPDATE medicoes SET media_obtida=500 WHERE id_medicao=1")
         with self.assertRaisesRegex(ValueError, "inconsistente"):
             modulo.consultar_calibracao(self.banco, "TAG-AV04-001", "OS-AV04-001")
 
     def test_datas_multiplas_precisam_filtro(self):
-        with sqlite3.connect(self.banco) as conexao:
+        with closing(sqlite3.connect(self.banco)) as conexao, conexao:
             conexao.execute("""
                 INSERT INTO medicoes (
                     id_equipamento, id_tecnico, ordem_servico, data_medicao,

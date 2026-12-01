@@ -2,6 +2,7 @@
 import importlib
 import shutil
 import sqlite3
+from contextlib import closing
 import tempfile
 import unittest
 from pathlib import Path
@@ -22,7 +23,7 @@ class TesteIngestao(unittest.TestCase):
         ddl = sql.split("-- DADOS INICIAIS DE TESTE", 1)[0]
         if "CREATE TABLE medicoes" not in ddl:
             raise AssertionError("Não foi possível identificar o DDL de teste")
-        with sqlite3.connect(self.banco) as conexao:
+        with closing(sqlite3.connect(self.banco)) as conexao, conexao:
             conexao.executescript(ddl)
 
     def test_importar_e_evitar_duplicacoes(self):
@@ -30,7 +31,7 @@ class TesteIngestao(unittest.TestCase):
         self.assertEqual((primeira["importadas"], primeira["rejeitadas"]), (2, 0))
         segunda = modulo.importar_csv(ARQUIVO_CSV, self.banco)
         self.assertEqual((segunda["importadas"], segunda["duplicadas"]), (0, 2))
-        with sqlite3.connect(self.banco) as conexao:
+        with closing(sqlite3.connect(self.banco)) as conexao, conexao:
             resultados = [x[0] for x in conexao.execute(
                 "SELECT status_conformidade FROM medicoes ORDER BY id_medicao"
             )]
@@ -44,7 +45,7 @@ class TesteIngestao(unittest.TestCase):
         csv_teste.write_text(cabecalho + "\n" + registro + "\n", encoding="utf-8")
         resumo = modulo.importar_csv(csv_teste, self.banco)
         self.assertEqual((resumo["importadas"], resumo["rejeitadas"]), (0, 1))
-        with sqlite3.connect(self.banco) as conexao:
+        with closing(sqlite3.connect(self.banco)) as conexao, conexao:
             self.assertEqual(conexao.execute("SELECT COUNT(*) FROM medicoes").fetchone()[0], 0)
             self.assertEqual(conexao.execute("SELECT COUNT(*) FROM tecnicos").fetchone()[0], 0)
 

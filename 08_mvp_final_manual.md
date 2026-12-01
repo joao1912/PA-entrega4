@@ -149,7 +149,9 @@ python 09_interface.py
 
 A janela principal é dividida em três áreas: importação, consulta e barra de status.
 
-> Nota: capturar um print da janela em execução no Windows e salvar em `docs/screenshots/` antes da entrega final.
+![Janela principal do Schulz_Calibracao.exe no Windows](docs/screenshots/janela_principal.png)
+
+*Figura: janela principal do executável em execução no Windows.*
 
 #### **Componentes da Tela**
 

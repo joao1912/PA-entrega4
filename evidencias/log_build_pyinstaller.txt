@@ -1,0 +1,141 @@
+287 INFO: PyInstaller: 6.22.3, contrib hooks: 2026.10
+287 INFO: Python: 3.12.5
+341 INFO: Platform: Windows-11-10.0.26200-SP0
+341 INFO: Python environment: C:\Python312
+351 INFO: Removing temporary files and cleaning cache in C:\Users\joao pedro\AppData\Local\pyinstaller
+6917 INFO: Module search paths (PYTHONPATH):
+['C:\\Users\\joao pedro\\Documents\\github\\PA-entrega4',
+ 'C:\\Python312\\python312.zip',
+ 'C:\\Python312\\DLLs',
+ 'C:\\Python312\\Lib',
+ 'C:\\Python312',
+ 'C:\\Users\\joao pedro\\AppData\\Roaming\\Python\\Python312\\site-packages',
+ 'C:\\Python312\\Lib\\site-packages',
+ 'C:\\Users\\joao pedro\\Documents\\github\\PA-entrega4']
+7532 INFO: Appending 'datas' from .spec
+7571 INFO: checking Analysis
+7571 INFO: Building Analysis because Analysis-00.toc is non existent
+7571 INFO: Looking for Python shared library...
+7572 INFO: Using Python shared library: C:\Python312\python312.dll
+7572 INFO: Running Analysis Analysis-00.toc
+7572 INFO: Target bytecode optimization level: 0
+7572 INFO: Initializing module dependency graph...
+7582 INFO: Initializing module graph hook caches...
+7619 INFO: Analyzing modules for base_library.zip ...
+9524 INFO: Processing standard module hook 'hook-encodings.py' from 'C:\\Users\\joao pedro\\AppData\\Roaming\\Python\\Python312\\site-packages\\PyInstaller\\hooks'
+10130 INFO: Processing standard module hook 'hook-math.py' from 'C:\\Users\\joao pedro\\AppData\\Roaming\\Python\\Python312\\site-packages\\PyInstaller\\hooks'
+10375 INFO: Processing standard module hook 'hook-heapq.py' from 'C:\\Users\\joao pedro\\AppData\\Roaming\\Python\\Python312\\site-packages\\PyInstaller\\hooks'
+11421 INFO: Processing standard module hook 'hook-pickle.py' from 'C:\\Users\\joao pedro\\AppData\\Roaming\\Python\\Python312\\site-packages\\PyInstaller\\hooks'
+14015 INFO: Caching module dependency graph...
+14062 INFO: Analyzing C:\Users\joao pedro\Documents\github\PA-entrega4\main.py
+14085 INFO: Processing pre-find-module-path hook 'hook-tkinter.py' from 'C:\\Users\\joao pedro\\AppData\\Roaming\\Python\\Python312\\site-packages\\PyInstaller\\hooks\\pre_find_module_path'
+14088 INFO: TclTkInfo: initializing cached Tcl/Tk info...
+14682 INFO: Processing standard module hook 'hook-_tkinter.py' from 'C:\\Users\\joao pedro\\AppData\\Roaming\\Python\\Python312\\site-packages\\PyInstaller\\hooks'
+14754 INFO: Processing standard module hook 'hook-sqlite3.py' from 'C:\\Users\\joao pedro\\AppData\\Roaming\\Python\\Python312\\site-packages\\PyInstaller\\hooks'
+15360 INFO: Processing standard module hook 'hook-openpyxl.py' from 'C:\\Users\\joao pedro\\AppData\\Roaming\\Python\\Python312\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+15813 INFO: Processing standard module hook 'hook-xml.py' from 'C:\\Users\\joao pedro\\AppData\\Roaming\\Python\\Python312\\site-packages\\PyInstaller\\hooks'
+15868 INFO: Processing standard module hook 'hook-xml.etree.cElementTree.py' from 'C:\\Users\\joao pedro\\AppData\\Roaming\\Python\\Python312\\site-packages\\PyInstaller\\hooks'
+16189 INFO: Processing standard module hook 'hook-PIL.py' from 'C:\\Users\\joao pedro\\AppData\\Roaming\\Python\\Python312\\site-packages\\PyInstaller\\hooks'
+16280 INFO: Processing standard module hook 'hook-PIL.Image.py' from 'C:\\Users\\joao pedro\\AppData\\Roaming\\Python\\Python312\\site-packages\\PyInstaller\\hooks'
+16923 INFO: Processing standard module hook 'hook-PIL.ImageFilter.py' from 'C:\\Users\\joao pedro\\AppData\\Roaming\\Python\\Python312\\site-packages\\PyInstaller\\hooks'
+18073 INFO: Processing standard module hook 'hook-reportlab.lib.utils.py' from 'C:\\Users\\joao pedro\\AppData\\Roaming\\Python\\Python312\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+18136 INFO: Processing standard module hook 'hook-platform.py' from 'C:\\Users\\joao pedro\\AppData\\Roaming\\Python\\Python312\\site-packages\\PyInstaller\\hooks'
+18226 INFO: Processing standard module hook 'hook-reportlab.pdfbase._fontdata.py' from 'C:\\Users\\joao pedro\\AppData\\Roaming\\Python\\Python312\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+18963 INFO: Processing standard module hook 'hook-charset_normalizer.py' from 'C:\\Users\\joao pedro\\AppData\\Roaming\\Python\\Python312\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+19081 INFO: Processing pre-safe-import-module hook 'hook-typing_extensions.py' from 'C:\\Users\\joao pedro\\AppData\\Roaming\\Python\\Python312\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+19084 INFO: SetuptoolsInfo: initializing cached setuptools info...
+20814 INFO: Processing standard module hook 'hook-difflib.py' from 'C:\\Users\\joao pedro\\AppData\\Roaming\\Python\\Python312\\site-packages\\PyInstaller\\hooks'
+21101 INFO: Processing standard module hook 'hook-sysconfig.py' from 'C:\\Users\\joao pedro\\AppData\\Roaming\\Python\\Python312\\site-packages\\PyInstaller\\hooks'
+21317 INFO: Processing standard module hook 'hook-webbrowser.py' from 'C:\\Users\\joao pedro\\AppData\\Roaming\\Python\\Python312\\site-packages\\PyInstaller\\hooks'
+21797 INFO: Processing standard module hook 'hook-multiprocessing.util.py' from 'C:\\Users\\joao pedro\\AppData\\Roaming\\Python\\Python312\\site-packages\\PyInstaller\\hooks'
+22203 INFO: Processing standard module hook 'hook-_ctypes.py' from 'C:\\Users\\joao pedro\\AppData\\Roaming\\Python\\Python312\\site-packages\\PyInstaller\\hooks'
+24033 INFO: Processing standard module hook 'hook-xml.dom.domreg.py' from 'C:\\Users\\joao pedro\\AppData\\Roaming\\Python\\Python312\\site-packages\\PyInstaller\\hooks'
+24095 INFO: Analyzing hidden import 'reportlab.graphics.barcode'
+24186 INFO: Analyzing hidden import 'reportlab.graphics.barcode.code128'
+24198 INFO: Analyzing hidden import 'reportlab.graphics.barcode.code39'
+24204 INFO: Analyzing hidden import 'reportlab.graphics.barcode.code93'
+24209 INFO: Analyzing hidden import 'reportlab.graphics.barcode.ecc200datamatrix'
+24223 INFO: Analyzing hidden import 'reportlab.graphics.barcode.fourstate'
+24225 INFO: Analyzing hidden import 'reportlab.graphics.barcode.lto'
+24230 INFO: Analyzing hidden import 'reportlab.graphics.barcode.test'
+24259 INFO: Analyzing hidden import 'reportlab.graphics.charts.axes'
+24344 INFO: Analyzing hidden import 'reportlab.graphics.charts.barcharts'
+24411 INFO: Analyzing hidden import 'reportlab.graphics.charts.dotbox'
+24482 INFO: Analyzing hidden import 'reportlab.graphics.charts.doughnut'
+24496 INFO: Analyzing hidden import 'reportlab.graphics.charts.markers'
+24498 INFO: Analyzing hidden import 'reportlab.graphics.charts.slidebox'
+24503 INFO: Analyzing hidden import 'reportlab.graphics.charts.spider'
+24516 INFO: Analyzing hidden import 'reportlab.graphics.samples'
+24517 INFO: Analyzing hidden import 'reportlab.graphics.samples.bubble'
+24523 INFO: Analyzing hidden import 'reportlab.graphics.samples.clustered_bar'
+24527 INFO: Analyzing hidden import 'reportlab.graphics.samples.clustered_column'
+24531 INFO: Analyzing hidden import 'reportlab.graphics.samples.exploded_pie'
+24534 INFO: Analyzing hidden import 'reportlab.graphics.samples.filled_radar'
+24536 INFO: Analyzing hidden import 'reportlab.graphics.samples.line_chart'
+24540 INFO: Analyzing hidden import 'reportlab.graphics.samples.linechart_with_markers'
+24545 INFO: Analyzing hidden import 'reportlab.graphics.samples.radar'
+24548 INFO: Analyzing hidden import 'reportlab.graphics.samples.runall'
+24551 INFO: Analyzing hidden import 'reportlab.graphics.samples.scatter'
+24554 INFO: Analyzing hidden import 'reportlab.graphics.samples.scatter_lines'
+24558 INFO: Analyzing hidden import 'reportlab.graphics.samples.scatter_lines_markers'
+24562 INFO: Analyzing hidden import 'reportlab.graphics.samples.simple_pie'
+24565 INFO: Analyzing hidden import 'reportlab.graphics.samples.stacked_bar'
+24570 INFO: Analyzing hidden import 'reportlab.graphics.samples.stacked_column'
+24573 INFO: Analyzing hidden import 'reportlab.graphics.svgpath'
+24586 INFO: Analyzing hidden import 'reportlab.graphics.testdrawings'
+24588 INFO: Analyzing hidden import 'reportlab.graphics.widgets.adjustableArrow'
+24607 INFO: Analyzing hidden import 'reportlab.graphics.widgets.eventcal'
+24614 INFO: Analyzing hidden import 'reportlab.graphics.widgets.table'
+24620 INFO: Analyzing hidden import 'reportlab.lib.codecharts'
+24657 INFO: Analyzing hidden import 'reportlab.lib.extformat'
+24661 INFO: Analyzing hidden import 'reportlab.lib.fontfinder'
+24669 INFO: Analyzing hidden import 'reportlab.lib.pygments2xpre'
+24684 INFO: Processing standard module hook 'hook-pygments.py' from 'C:\\Users\\joao pedro\\AppData\\Roaming\\Python\\Python312\\site-packages\\PyInstaller\\hooks'
+26623 INFO: Analyzing hidden import 'reportlab.lib.testutils'
+26671 INFO: Analyzing hidden import 'reportlab.lib.yaml'
+26676 INFO: Analyzing hidden import 'reportlab.pdfbase._can_cmap_data'
+26677 INFO: Analyzing hidden import 'reportlab.pdfbase.pdfform'
+26689 INFO: Analyzing hidden import 'reportlab.platypus.figures'
+26703 INFO: Analyzing hidden import 'reportlab.platypus.para'
+26757 INFO: Analyzing hidden import 'reportlab.platypus.tableofcontents'
+26773 INFO: Analyzing hidden import 'reportlab.rl_settings'
+26775 INFO: Processing module hooks (post-graph stage)...
+27008 INFO: Processing standard module hook 'hook-PIL.SpiderImagePlugin.py' from 'C:\\Users\\joao pedro\\AppData\\Roaming\\Python\\Python312\\site-packages\\PyInstaller\\hooks'
+32005 INFO: Processing standard module hook 'hook-_tkinter.py' from 'C:\\Users\\joao pedro\\AppData\\Roaming\\Python\\Python312\\site-packages\\PyInstaller\\hooks'
+32021 INFO: Performing binary vs. data reclassification (1125 entries)
+37905 INFO: Looking for ctypes DLLs
+37910 INFO: Analyzing run-time hooks ...
+37913 INFO: Including run-time hook 'pyi_rth_inspect.py' from 'C:\\Users\\joao pedro\\AppData\\Roaming\\Python\\Python312\\site-packages\\PyInstaller\\hooks\\rthooks'
+37916 INFO: Including run-time hook 'pyi_rth_pkgutil.py' from 'C:\\Users\\joao pedro\\AppData\\Roaming\\Python\\Python312\\site-packages\\PyInstaller\\hooks\\rthooks'
+37918 INFO: Including run-time hook 'pyi_rth_multiprocessing.py' from 'C:\\Users\\joao pedro\\AppData\\Roaming\\Python\\Python312\\site-packages\\PyInstaller\\hooks\\rthooks'
+37920 INFO: Including run-time hook 'pyi_rth__tkinter.py' from 'C:\\Users\\joao pedro\\AppData\\Roaming\\Python\\Python312\\site-packages\\PyInstaller\\hooks\\rthooks'
+37953 INFO: Creating base_library.zip...
+37978 INFO: Looking for dynamic libraries
+39312 INFO: Extra DLL search directories (AddDllDirectory): []
+39312 INFO: Extra DLL search directories (PATH): []
+40581 INFO: Warnings written to C:\Users\joao pedro\Documents\github\PA-entrega4\build\Schulz_Calibracao\warn-Schulz_Calibracao.txt
+40650 INFO: Graph cross-reference written to C:\Users\joao pedro\Documents\github\PA-entrega4\build\Schulz_Calibracao\xref-Schulz_Calibracao.html
+40697 INFO: checking PYZ
+40697 INFO: Building PYZ because PYZ-00.toc is non existent
+40697 INFO: Building PYZ (ZlibArchive) C:\Users\joao pedro\Documents\github\PA-entrega4\build\Schulz_Calibracao\PYZ-00.pyz
+41326 INFO: Building PYZ (ZlibArchive) C:\Users\joao pedro\Documents\github\PA-entrega4\build\Schulz_Calibracao\PYZ-00.pyz completed successfully.
+41348 INFO: checking PKG
+41348 INFO: Building PKG because PKG-00.toc is non existent
+41348 INFO: Building PKG (CArchive) Schulz_Calibracao.pkg
+41378 INFO: Building PKG (CArchive) Schulz_Calibracao.pkg completed successfully.
+41380 INFO: Bootloader C:\Users\joao pedro\AppData\Roaming\Python\Python312\site-packages\PyInstaller\bootloader\Windows-64bit-intel\runw.exe
+41380 INFO: checking EXE
+41380 INFO: Building EXE because EXE-00.toc is non existent
+41380 INFO: Building EXE from EXE-00.toc
+41381 INFO: Copying bootloader EXE to C:\Users\joao pedro\Documents\github\PA-entrega4\build\Schulz_Calibracao\Schulz_Calibracao.exe
+41458 INFO: Copying icon to EXE
+41501 INFO: Copying 0 resources to EXE
+41501 INFO: Embedding manifest in EXE
+41538 INFO: Appending PKG archive to EXE
+41597 INFO: Fixing EXE headers
+41794 INFO: Building EXE from EXE-00.toc completed successfully.
+41805 INFO: checking COLLECT
+41805 INFO: Building COLLECT because COLLECT-00.toc is non existent
+41805 INFO: Building COLLECT COLLECT-00.toc
+44473 INFO: Building COLLECT COLLECT-00.toc completed successfully.
+44493 INFO: Build complete! The results are available in: C:\Users\joao pedro\Documents\github\PA-entrega4\dist

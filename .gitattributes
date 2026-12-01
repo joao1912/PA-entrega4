@@ -1,0 +1,6 @@
+# Arquivos binários: nunca converter quebras de linha
+*.pdf binary
+*.png binary
+*.jpg binary
+*.db binary
+*.xlsx binary

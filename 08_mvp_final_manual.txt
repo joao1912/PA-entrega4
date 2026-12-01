@@ -164,8 +164,8 @@ Opcao 2 - Codigo-fonte (desenvolvimento):
 A janela principal e dividida em tres areas: importacao, consulta e barra de
 status.
 
-(Nota: capturar um print da janela em execucao no Windows e salvar em
-docs/screenshots/ antes da entrega final.)
+[Figura: janela principal do executavel em execucao no Windows.
+ Imagem: docs/screenshots/janela_principal.png]
 
 Componentes da tela:
   1. Secao de importacao
