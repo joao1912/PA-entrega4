@@ -35,6 +35,17 @@ testes/                 Suite de testes automatizados
 assets/                 Recursos (logo, etc)
 ```
 
+## Download do Executável (Windows)
+
+O executável pronto está no repositório em
+[`executavel/Schulz_Calibracao_executavel.zip`](https://github.com/joao1912/PA-entrega4/raw/main/executavel/Schulz_Calibracao_executavel.zip) (27 MB).
+
+1. Baixe e extraia o ZIP.
+2. Abra a pasta `Schulz_Calibracao` e execute `Schulz_Calibracao.exe`.
+3. Mantenha a pasta `_internal` ao lado do `.exe`.
+
+Os resultados dos testes (certificados APROVADO e REPROVADO, log do build e print da janela) estão em `evidencias/`.
+
 ## Como Usar
 
 ### Interface Gráfica
