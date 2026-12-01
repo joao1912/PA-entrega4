@@ -1,0 +1,2 @@
+matricula;nome_tecnico;setor;cargo_perfil;codigo_tag;denominacao;fabricante;modelo;numero_serie;setor_localizacao;ordem_servico;data_medicao;temperatura_ambiente;parametro_avaliado;valor_nominal;tolerancia_inferior;tolerancia_superior;medida_1;medida_2;incerteza_expandida_u
+MET-TESTE-FINAL;Tecnico Teste Final;Metrologia;Metrologista;TAG-PERSIST-FINAL;Dispositivo de teste;Fabricante Ficticio;Modelo A;SN-FINAL;Metrologia;OS-PERSIST-FINAL;30/11/2026;20,0;DIAMETRO_TESTE;6,075;-0,010;0,010;6,078;6,079;0,001

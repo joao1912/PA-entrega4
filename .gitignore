@@ -1,0 +1,17 @@
+# Arquivos gerados automaticamente pelo Python
+__pycache__/
+*.pyc
+
+# Ambiente virtual
+venv/
+.venv/
+env/
+
+# Saídas do PyInstaller
+build/
+dist/
+*.spec.bak
+
+# Configurações locais do editor
+.vscode/
+.idea/

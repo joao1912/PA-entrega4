@@ -1,0 +1,10 @@
+{
+  "numero_certificado": "RASCUNHO-AV04-001",
+  "solicitante": "Setor de Demonstração (Teste de MVP)",
+  "padrao_utilizado": "PENDENTE DE PREENCHIMENTO - identificar equipamento de referência e TAG",
+  "certificado_padrao": "PENDENTE DE PREENCHIMENTO - número, emissor e validade",
+  "procedimento_revisao": "PENDENTE DE PREENCHIMENTO - identificar procedimento e revisão",
+  "descricao_procedimento": "Minuta de demonstração: resultado calculado como média das duas leituras existentes no SQLite. Procedimento e condições metrológicas dependem de validação.",
+  "fator_k": "NÃO INFORMADO",
+  "observacoes": "Documento gerado exclusivamente para testes acadêmicos do sistema."
+}

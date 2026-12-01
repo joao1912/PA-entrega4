@@ -1,0 +1,668 @@
+==============================================================================
+SISTEMA DE CALIBRACAO SCHULZ - DOCUMENTACAO FINAL DO MVP
+==============================================================================
+
+Projeto Aplicado I - UniSENAI / Schulz S.A.
+Entrega AV04 - MVP Final e Executavel
+
+Equipe: Gabriel Medeiros, Eduarda Bento Rocha, Vitoria Luiza Pacheco,
+        Joao Pedro Silva Teixeira
+Data: 30/11/2026
+
+Observacao de status usada neste documento:
+  [OK]       = concluido e verificado
+  [PARCIAL]  = codigo pronto, mas falta validar em execucao
+  [PENDENTE] = ainda nao realizado
+
+
+==============================================================================
+SUMARIO
+==============================================================================
+
+1. Visao geral do sistema
+2. Arquitetura do sistema
+3. Manual do usuario
+4. Manual tecnico
+5. Guia de geracao do executavel
+6. Plano de testes
+7. Conclusoes
+8. Apendices
+
+
+==============================================================================
+1. VISAO GERAL DO SISTEMA
+==============================================================================
+
+1.1 Objetivo
+------------------------------------------------------------------------------
+O Sistema de Calibracao Schulz foi desenvolvido para automatizar o processo de
+registro, validacao e certificacao de calibracoes realizadas no laboratorio de
+metrologia da Schulz S.A., eliminando processos manuais e reduzindo erros
+operacionais.
+
+1.2 Funcionalidades principais
+------------------------------------------------------------------------------
+- Importacao automatizada: leitura de planilhas CSV e Excel com validacao.
+- Validacao metrologica: calculo automatico de conformidade.
+- Geracao de certificados: PDF no padrao visual Schulz.
+- Banco de dados: historico completo de calibracoes (SQLite).
+- Interface grafica: sistema de janelas para o tecnico.
+
+1.3 Tecnologias utilizadas
+------------------------------------------------------------------------------
+- Linguagem:        Python 3.12
+- Interface:        Tkinter
+- Banco de dados:   SQLite3
+- Geracao de PDF:   ReportLab
+- Leitura de Excel: openpyxl
+- Empacotamento:    PyInstaller
+
+
+==============================================================================
+2. ARQUITETURA DO SISTEMA
+==============================================================================
+
+2.1 Diagrama de arquitetura
+------------------------------------------------------------------------------
+
+  +------------------------------------------------------------------+
+  |                      INTERFACE DO USUARIO                        |
+  |                 (Tkinter GUI - 09_interface.py)                  |
+  +---------------------------------+--------------------------------+
+                                    |
+             +----------------------+----------------------+
+             |                      |                       |
+             v                      v                       v
+     +---------------+     +----------------+     +------------------+
+     |  Importacao   |     |   Consulta     |     |    Geracao       |
+     |  CSV / Excel  |     |  Calibracao    |     |  Certificado PDF |
+     +-------+-------+     +--------+-------+     +---------+--------+
+             |                      |                       |
+             |            +---------+---------+             |
+             v            v                   v             v
+     +------------------------------------------------------------+
+     |               CAMADA DE NEGOCIO (src/)                     |
+     |   csv_etl.py        certificate.py        excel_reader.py  |
+     +---------------------------+--------------------------------+
+                                 |
+                                 v
+     +------------------------------------------------------------+
+     |            CAMADA DE DADOS (src/models.py)                 |
+     |     Tecnico        Equipamento        Medicao              |
+     |              BancoDados (SQLite CRUD)                      |
+     +---------------------------+--------------------------------+
+                                 |
+                                 v
+     +------------------------------------------------------------+
+     |                   BANCO DE DADOS SQLite                    |
+     |      tecnicos        equipamentos        medicoes          |
+     +------------------------------------------------------------+
+
+2.2 Estrutura de modulos
+------------------------------------------------------------------------------
+
+Modulos principais (src/):
+
+  models.py        Entidades de negocio e persistencia.
+                   Classes: Tecnico, Equipamento, Medicao, BancoDados.
+
+  csv_etl.py       Importacao e validacao de CSV.
+                   Funcoes: importar_csv(), preparar_medicao().
+
+  excel_reader.py  Leitura de planilhas Excel.
+                   Funcoes: ler_excel(), exportar_csv().
+
+  certificate.py   Consulta e geracao de PDF.
+                   Funcoes: consultar_calibracao(), gerar_pdf_demonstrativo().
+
+  gui.py           Interface grafica (ponto de entrada alternativo).
+                   Funcoes: criar_janela() e callbacks.
+
+Arquivos de interface na raiz (entregaveis/execucao):
+
+  04_classes.py               Reexporta as classes de src.models.
+  07_gerador_certificado.py   CLI de importacao e geracao de certificados.
+  09_interface.py             Interface grafica principal.
+  10_leitor_excel.py          Reexporta as funcoes de src.excel_reader.
+  05_main.py                  Demonstracao basica do fluxo.
+  main.py                     Ponto de entrada da GUI (usado no executavel).
+  cli.py                      Ponto de entrada alternativo de linha de comando.
+
+2.3 Fluxo de dados (ponta a ponta)
+------------------------------------------------------------------------------
+
+  1. IMPORTACAO
+     Planilha (CSV/Excel) -> Saneamento -> Validacao -> ETL -> SQLite
+
+  2. CONSULTA
+     SQLite -> JOIN (tecnico + equipamento + medicoes) -> Resultado
+
+  3. CERTIFICACAO
+     Consulta -> Validacao de consistencia -> Formatacao -> PDF
+
+
+==============================================================================
+3. MANUAL DO USUARIO
+==============================================================================
+
+3.1 Instalacao
+------------------------------------------------------------------------------
+
+Opcao 1 - Executavel (recomendado para producao):
+  1. Extrair o arquivo Schulz_Calibracao.zip.
+  2. Executar Schulz_Calibracao.exe (Windows).
+  3. O sistema cria o banco automaticamente em %LOCALAPPDATA%\Schulz\.
+
+Opcao 2 - Codigo-fonte (desenvolvimento):
+  git clone [URL_DO_REPOSITORIO]
+  cd PA-entrega3
+  pip install -r requirements.txt
+  python 09_interface.py
+
+3.2 Interface principal
+------------------------------------------------------------------------------
+A janela principal e dividida em tres areas: importacao, consulta e barra de
+status.
+
+(Nota: capturar um print da janela em execucao no Windows e salvar em
+docs/screenshots/ antes da entrega final.)
+
+Componentes da tela:
+  1. Secao de importacao
+     - Botao "Importar planilha CSV ou Excel".
+     - Formatos suportados: .csv, .xlsx, .xlsm.
+  2. Secao de consulta
+     - Campo "Codigo TAG".
+     - Campo "Ordem de servico".
+     - Botoes: "Consultar calibracao" e "Gerar certificado PDF".
+  3. Barra de status
+     - Exibe mensagens do sistema.
+
+3.3 Como importar dados
+------------------------------------------------------------------------------
+
+Passo 1 - Preparar a planilha.
+
+  Formato CSV (separado por ";" ou ","), colunas esperadas:
+    matricula; nome_tecnico; setor; cargo_perfil; codigo_tag; denominacao;
+    fabricante; ordem_servico; data_medicao; temperatura_ambiente;
+    parametro_avaliado; valor_nominal; tolerancia_inferior;
+    tolerancia_superior; medida_1; medida_2; incerteza_expandida_u
+
+  Formato Excel (aba "Registro"):
+    - Celulas especificas para dados gerais (tecnico, equipamento, data).
+    - Tabela de medicoes com parametros e valores.
+
+Passo 2 - Importar.
+  1. Clicar em "Importar planilha CSV ou Excel".
+  2. Selecionar o arquivo.
+  3. Para Excel: informar os dados complementares solicitados.
+  4. Aguardar o resultado da importacao.
+
+Passo 3 - Verificar o resultado. Exemplo de retorno:
+    Importadas: 5
+    Ja existentes: 2
+    Rejeitadas: 0
+
+  - Importadas:     medicoes inseridas com sucesso.
+  - Ja existentes:  medicoes duplicadas (ignoradas).
+  - Rejeitadas:     linhas com erros de validacao.
+
+3.4 Como consultar calibracao
+------------------------------------------------------------------------------
+  1. Inserir o Codigo TAG do equipamento (ex.: TAG-001).
+  2. Inserir a Ordem de servico (ex.: OS-2026-001).
+  3. Clicar em "Consultar calibracao".
+  4. O sistema exibe:
+     - numero de medicoes encontradas;
+     - resultado geral: APROVADO ou REPROVADO.
+
+3.5 Como gerar certificado
+------------------------------------------------------------------------------
+  1. Preencher TAG e Ordem de servico.
+  2. Clicar em "Gerar certificado PDF".
+  3. Escolher o local para salvar o arquivo.
+  4. Aguardar a geracao.
+
+  O certificado inclui:
+     - dados do equipamento e do tecnico;
+     - tabela de resultados (valor nominal, tolerancias, medicoes, erro);
+     - parecer preliminar (APROVADO/REPROVADO);
+     - incerteza de medicao;
+     - observacoes.
+
+3.6 Criterio de conformidade
+------------------------------------------------------------------------------
+  Para cada medicao:
+    media = (medida_1 + medida_2) / 2
+    limite_inferior = nominal + tolerancia_inferior
+    limite_superior = nominal + tolerancia_superior
+
+    se  limite_inferior <= media <= limite_superior:
+        resultado = "CONFORME"
+    senao:
+        resultado = "NAO_CONFORME"
+
+  Para o certificado:
+    se todas as medicoes forem CONFORME:
+        parecer = "APROVADO"
+    senao:
+        parecer = "REPROVADO"
+
+  Observacao: a incerteza expandida e registrada, mas NAO participa da decisao
+  de conformidade neste MVP.
+
+
+==============================================================================
+4. MANUAL TECNICO
+==============================================================================
+
+4.1 Estrutura do banco de dados
+------------------------------------------------------------------------------
+
+Tabela: tecnicos
+  CREATE TABLE tecnicos (
+      id_tecnico   INTEGER PRIMARY KEY AUTOINCREMENT,
+      nome         TEXT NOT NULL,
+      matricula    TEXT NOT NULL UNIQUE,
+      setor        TEXT NOT NULL,
+      cargo_perfil TEXT NOT NULL CHECK(cargo_perfil IN
+          ('Metrologista', 'Signatario Autorizado', 'Administrador'))
+  );
+
+Tabela: equipamentos
+  CREATE TABLE equipamentos (
+      id_equipamento    INTEGER PRIMARY KEY AUTOINCREMENT,
+      codigo_tag        TEXT NOT NULL UNIQUE,
+      denominacao       TEXT NOT NULL,
+      fabricante        TEXT NOT NULL,
+      modelo            TEXT,
+      numero_serie      TEXT,
+      setor_localizacao TEXT
+  );
+
+Tabela: medicoes
+  CREATE TABLE medicoes (
+      id_medicao            INTEGER PRIMARY KEY AUTOINCREMENT,
+      id_equipamento        INTEGER NOT NULL,
+      id_tecnico            INTEGER NOT NULL,
+      ordem_servico         TEXT NOT NULL,
+      data_medicao          TEXT NOT NULL,
+      temperatura_ambiente  REAL NOT NULL,
+      parametro_avaliado    TEXT NOT NULL,
+      valor_nominal         REAL NOT NULL,
+      tolerancia_superior   REAL NOT NULL,
+      tolerancia_inferior   REAL NOT NULL,
+      medida_1              REAL NOT NULL,
+      medida_2              REAL NOT NULL,
+      media_obtida          REAL NOT NULL,
+      desvio_calculado      REAL NOT NULL,
+      incerteza_expandida_u REAL NOT NULL,
+      status_conformidade   TEXT NOT NULL CHECK(status_conformidade IN
+          ('CONFORME', 'NAO_CONFORME')),
+      FOREIGN KEY (id_equipamento) REFERENCES equipamentos(id_equipamento),
+      FOREIGN KEY (id_tecnico)     REFERENCES tecnicos(id_tecnico)
+  );
+
+4.2 Classes de negocio
+------------------------------------------------------------------------------
+
+Classe Tecnico
+  __init__(nome, matricula, setor, cargo_perfil, id_tecnico=None)
+  Validacoes:
+    - campos obrigatorios nao vazios;
+    - matricula armazenada em maiusculas.
+
+Classe Equipamento
+  __init__(codigo_tag, nome, fabricante, modelo=None,
+           numero_serie=None, setor_localizacao=None, id_equipamento=None)
+  Validacoes:
+    - campos obrigatorios: codigo_tag, nome, fabricante;
+    - codigo_tag armazenado em maiusculas.
+  Observacao: a propriedade "denominacao" retorna o valor de "nome" (a coluna
+  do banco chama-se denominacao).
+
+Classe Medicao
+  __init__(nominal, medida_1, medida_2,
+           tolerancia_inferior, tolerancia_superior, ...)
+  Metodos:
+    - calcular_media() -> float
+    - calcular_desvio() -> float
+    - calcular_desvio_padrao() -> float
+    - validar_conformidade() -> "CONFORME" ou "NAO_CONFORME"
+  Validacoes:
+    - valores numericos finitos;
+    - tolerancia_inferior <= tolerancia_superior.
+
+Classe BancoDados
+  - CRUD completo para tecnicos, equipamentos e medicoes.
+  - Metodos: listar, cadastrar, atualizar, excluir.
+  - Tratamento de erros de integridade (rollback em IntegrityError).
+
+4.3 Modulos de ETL
+------------------------------------------------------------------------------
+
+csv_etl.py - Importacao CSV
+  Funcoes principais:
+    - limpar_texto()          remove caracteres invalidos e trata nulos.
+    - normalizar_cabecalho()  padroniza nomes de colunas.
+    - converter_numero()      aceita formatos BR (1.234,56) e US (1234.56).
+    - converter_data()        aceita AAAA-MM-DD, DD/MM/AAAA e DD-MM-AAAA.
+    - preparar_medicao()      valida a linha completa.
+    - carregar_csv()          detecta encoding e delimitador.
+    - importar_csv()          ETL completo com transacoes por linha.
+  Validacoes aplicadas:
+    - campos obrigatorios presentes;
+    - tipos de dados corretos;
+    - valores numericos finitos;
+    - cargo valido (Metrologista, Signatario Autorizado, Administrador);
+    - incerteza nao negativa;
+    - deteccao de duplicatas.
+
+excel_reader.py - Leitura Excel
+  Funcoes principais:
+    - reparar_excel()  corrige namespaces XML divergentes.
+    - ler_excel()      extrai dados da aba "Registro".
+    - exportar_csv()   converte o Excel para CSV padronizado.
+  Celulas mapeadas:
+    C18 -> codigo_tag
+    C20 -> denominacao
+    C24 -> fabricante
+    C9  -> nome_tecnico
+    C5  -> data_medicao
+    H5  -> temperatura_ambiente
+    (tabela) -> parametros e medicoes
+
+4.4 Geracao de certificados
+------------------------------------------------------------------------------
+
+certificate.py - Consulta e PDF
+
+  consultar_calibracao(caminho_banco, codigo_tag, ordem_servico, data=None)
+    1. consulta com JOIN de 3 tabelas;
+    2. valida consistencia dos dados;
+    3. recalcula media, desvio e conformidade;
+    4. retorna um dicionario estruturado.
+
+  gerar_pdf_demonstrativo(calibracao, destino, sobrescrever=False,
+                          dados_certificado=None, pasta_projeto=None)
+    1. configura estilos ReportLab;
+    2. monta a estrutura (cabecalho, secoes, tabelas);
+    3. gera o PDF A4;
+    4. inclui o logo e a formatacao Schulz.
+
+  Layout do certificado:
+    - cabecalho com logo Schulz;
+    - numero do certificado e data;
+    - Secao 1: descricao do instrumento;
+    - Secao 2: padrao utilizado;
+    - Secao 3: procedimento de calibracao;
+    - Secao 4: resultados em tabela (6 colunas);
+    - Secao 5: incerteza de medicao;
+    - Secao 6: observacoes;
+    - campo reservado para assinatura;
+    - notas de rodape.
+
+4.5 Interface grafica
+------------------------------------------------------------------------------
+
+09_interface.py - GUI principal
+  Componentes Tkinter:
+    - frame principal com estilo "Card";
+    - botoes estilizados (Principal e Secundario);
+    - campos de entrada (Entry);
+    - dialogos (filedialog, messagebox, simpledialog);
+    - barra de status.
+  Funcoes callback:
+    - importar_planilha()  gerencia a importacao CSV/Excel.
+    - consultar_medicoes() exibe o resultado da consulta.
+    - gerar_certificado()  gera o PDF com dialogo de salvamento.
+  Estilo visual:
+    - cores: azul Schulz (#123C65), branco, cinza claro;
+    - fonte: Segoe UI.
+
+
+==============================================================================
+5. GUIA DE GERACAO DO EXECUTAVEL
+==============================================================================
+
+5.0 Importante: o executavel deve ser gerado no Windows
+------------------------------------------------------------------------------
+O entregavel e Schulz_Calibracao.exe para Windows. O PyInstaller NAO faz
+compilacao cruzada: para obter um .exe e necessario rodar o build em uma
+maquina Windows. Um build feito em Linux gera um binario Linux (ELF), que nao
+roda no Windows.
+
+No Windows, o tkinter ja acompanha o instalador oficial do Python (python.org),
+entao a interface grafica funciona sem instalacao extra. Em Linux, e necessario
+o pacote do sistema python3-tk para rodar/empacotar a interface.
+
+5.1 Pre-requisitos (no Windows)
+------------------------------------------------------------------------------
+  python -m pip install -r requirements.txt
+
+  Isso instala: reportlab==5.0.1, pyinstaller==6.22.3 e openpyxl.
+
+5.2 Comando de build
+------------------------------------------------------------------------------
+  pyinstaller --clean -y Schulz_Calibracao.spec
+
+5.3 Configuracao do .spec (resumo)
+------------------------------------------------------------------------------
+  datas = [
+      ('assets', 'assets'),
+      ('exemplos/dados_certificado_exemplo.json', 'exemplos'),
+      ('banco/schulz_calibracao.db', 'banco')
+  ]
+
+  hiddenimports = [
+      'src', 'src.models', 'src.csv_etl', 'src.certificate',
+      'src.excel_reader', 'src.gui',
+      'openpyxl', 'openpyxl.cell', 'openpyxl.cell._writer'
+  ]
+
+  Entrada: main.py | console=False (GUI) | name='Schulz_Calibracao'
+
+5.4 Resultado esperado (no Windows)
+------------------------------------------------------------------------------
+  dist/Schulz_Calibracao/
+      Schulz_Calibracao.exe      (executavel Windows)
+      _internal/                 (dependencias e recursos empacotados)
+
+5.5 Evidencia de build
+------------------------------------------------------------------------------
+Capturar, apos o build no Windows:
+  1. o log final do PyInstaller com "Build complete!";
+  2. a janela da aplicacao aberta;
+  3. um certificado PDF gerado pelo executavel (um APROVADO e um REPROVADO).
+Guardar esses arquivos na pasta de evidencias que vai no ZIP de entrega.
+
+5.6 Distribuicao e primeiro uso
+------------------------------------------------------------------------------
+  - Distribuir a pasta completa dist/Schulz_Calibracao/ (ou compactada em .zip).
+  - No primeiro uso, o banco persistente e criado em
+    %LOCALAPPDATA%\Schulz\schulz_calibracao.db a partir do banco empacotado.
+
+
+==============================================================================
+6. PLANO DE TESTES
+==============================================================================
+
+6.1 Natureza dos testes
+------------------------------------------------------------------------------
+Os arquivos em testes/ sao scripts de verificacao executaveis (nao usam
+framework de assert). Cada script cria objetos, executa uma operacao no banco
+de testes e imprime o resultado para conferencia visual. Execucao:
+
+  python -m testes.<nome_do_teste>
+
+Rodam sobre banco/schulz_calibracao_testes.db, sem afetar o banco principal.
+
+6.2 Execucao e resultado observado
+------------------------------------------------------------------------------
+Todos os 17 scripts foram executados e terminaram sem erro (codigo de saida 0)
+apos a correcao de dois scripts de equipamento que ainda usavam o parametro
+antigo "denominacao" no construtor (o construtor atual usa "nome").
+
+  Script                          | Verifica                        | Resultado
+  --------------------------------|---------------------------------|----------
+  teste_classe_tecnico            | Criacao/validacao de Tecnico    | OK
+  teste_classe_equipamento        | Criacao/validacao Equipamento   | OK
+  teste_classe_medicao            | Media, desvio e conformidade    | OK (CONFORME e NAO_CONFORME)
+  teste_conexao_banco             | Conexao e listagens             | OK
+  teste_consulta_join             | JOIN de 3 tabelas               | OK
+  teste_cadastrar_tecnico         | INSERT + UNIQUE                 | OK (rejeita matricula repetida)
+  teste_cadastrar_equipamento     | INSERT + UNIQUE                 | OK (rejeita TAG repetida)
+  teste_cadastrar_medicao         | INSERT + calculos               | OK
+  teste_atualizar_tecnico         | UPDATE                          | OK
+  teste_atualizar_equipamento     | UPDATE                          | OK (corrigido)
+  teste_atualizar_medicao         | UPDATE + recalculo              | OK
+  teste_excluir_tecnico           | DELETE + vinculo                | OK
+  teste_excluir_equipamento       | DELETE + vinculo                | OK (corrigido)
+  teste_excluir_medicao           | DELETE                          | OK
+  teste_importacao_csv_av04       | ETL de CSV                      | OK
+  teste_geracao_certificado       | Consulta + PDF                  | OK
+  teste_layout_certificado_av04   | Elementos do PDF                | OK
+
+6.3 Casos funcionais verificados nesta revisao
+------------------------------------------------------------------------------
+Executados manualmente via 07_gerador_certificado.py sobre o banco de testes.
+
+  CF01  Importacao CSV
+        Entrada:  exemplos/exemplo_importacao_av04.csv
+        Resultado: importa / trata duplicatas sem rejeicoes.
+
+  CF02  Certificado APROVADO
+        Entrada:  TAG 500.008, OS OS-2026-8841 (3 medicoes conformes)
+        Resultado: PDF com parecer APROVADO.
+
+  CF03  Certificado REPROVADO
+        Entrada:  TAG TAG-AV04-001, OS OS-AV04-001 (medicao nao conforme)
+        Resultado: PDF com parecer REPROVADO.
+
+  CF04  Conformidade na classe
+        Entrada:  nominal 6,075; medidas 6,078 / 6,080; tol +/-0,010
+        Resultado: CONFORME.
+
+  CF05  Nao conformidade na classe
+        Entrada:  nominal 6,075; medidas 6,090 / 6,092; tol +/-0,010
+        Resultado: NAO_CONFORME.
+
+6.4 Itens ainda nao verificados (pendencias)
+------------------------------------------------------------------------------
+Para fechar a validacao antes da entrega, falta executar no Windows:
+  [PENDENTE] abrir a interface grafica (python 09_interface.py) e importar uma planilha;
+  [PENDENTE] importar uma planilha Excel (.xlsx) de ponta a ponta pela interface;
+  [PENDENTE] rodar o executavel gerado e gerar um certificado por ele.
+
+Observacao: a interface e o executavel nao puderam ser testados no ambiente de
+desenvolvimento usado nesta revisao porque faltava o tkinter (pacote python3-tk)
+no Linux. No Windows isso nao ocorre.
+
+
+==============================================================================
+7. CONCLUSOES
+==============================================================================
+
+7.1 Objetivos alcancados
+------------------------------------------------------------------------------
+  [OK]       Importacao automatizada: CSV e Excel com saneamento e validacao.
+  [OK]       Validacao metrologica: conformidade calculada automaticamente.
+  [OK]       Geracao de certificados: PDF Schulz com parecer APROVADO/REPROVADO.
+  [OK]       Banco de dados: historico com integridade referencial (SQLite).
+  [OK]       Interface grafica: implementada em Tkinter (09_interface.py).
+  [PARCIAL]  Executavel standalone: configuracao pronta (Schulz_Calibracao.spec);
+             o .exe precisa ser gerado em ambiente Windows (ver secao 5).
+
+7.2 Melhorias implementadas
+------------------------------------------------------------------------------
+  1. Organizacao modular: codigo estruturado em modulos src/.
+  2. Validacao robusta: ETL com tratamento completo de erros.
+  3. Reparacao de Excel: correcao automatica de namespaces divergentes.
+  4. Deteccao de duplicatas: evita reimportacao acidental.
+  5. Layout profissional: certificado com identidade visual Schulz.
+
+7.3 Requisitos atendidos
+------------------------------------------------------------------------------
+  Requisito                     | Status                       | Evidencia
+  ------------------------------|------------------------------|---------------------------
+  Modulo de ingestao (ETL)      | [OK]                         | 07_gerador_certificado.py + src/csv_etl.py
+  Gerador de certificados       | [OK]                         | src/certificate.py (APROVADO/REPROVADO verificados)
+  Interface operacional         | [OK] codigo / [PARCIAL] teste| 09_interface.py
+  Executavel (.exe Windows)     | [PENDENTE]                   | gerar no Windows via Schulz_Calibracao.spec
+  Documentacao                  | [OK]                         | este documento
+  Testes                        | [OK]                         | 17 scripts rodam sem erro (secao 6)
+
+7.4 Limitacoes conhecidas
+------------------------------------------------------------------------------
+  1. Incerteza: registrada, mas nao calculada automaticamente.
+  2. Fator k: deve ser informado manualmente.
+  3. Assinatura digital: nao implementada (campo reservado no PDF).
+  4. Validacao de padroes: certificado do padrao nao verificado automaticamente.
+  5. Auditoria: log de alteracoes nao implementado.
+
+7.5 Recomendacoes futuras
+------------------------------------------------------------------------------
+  1. Implementar calculo automatico de incerteza (GUM).
+  2. Adicionar assinatura digital nos certificados.
+  3. Integrar com sistema de gestao de padroes.
+  4. Implementar controle de acesso com autenticacao.
+  5. Adicionar relatorios gerenciais (dashboards).
+  6. Implementar API REST para integracao com outros sistemas.
+  7. Adicionar exportacao para formatos adicionais (Excel, JSON).
+
+7.6 Licoes aprendidas
+------------------------------------------------------------------------------
+  1. Validacao de dados e critica: ETL robusto evita dados inconsistentes.
+  2. Modularizacao facilita manutencao e evolucao do codigo.
+  3. Testar de verdade importa: empacotar e rodar o executavel revela
+     dependencias (ex.: tkinter) que nao aparecem so lendo o codigo.
+  4. Interface simples e melhor: foco na experiencia do tecnico.
+  5. Documentacao e parte do produto.
+
+7.7 Contribuicoes para a Schulz S.A.
+------------------------------------------------------------------------------
+  - Reducao de tempo: importacao automatica em vez de digitacao manual.
+  - Reducao de erros: validacoes impedem dados inconsistentes.
+  - Rastreabilidade: historico completo no banco de dados.
+  - Padronizacao: certificados uniformes e profissionais.
+  - Escalabilidade: sistema preparado para volume crescente.
+
+
+==============================================================================
+8. APENDICES
+==============================================================================
+
+A. Glossario
+------------------------------------------------------------------------------
+  TAG   Codigo unico de identificacao do equipamento.
+  OS    Ordem de Servico.
+  ETL   Extract, Transform, Load (Extracao, Transformacao, Carga).
+  CRUD  Create, Read, Update, Delete.
+  MVP   Minimum Viable Product (Produto Minimo Viavel).
+  GUM   Guide to the Expression of Uncertainty in Measurement.
+
+B. Referencias
+------------------------------------------------------------------------------
+  1. INMETRO - Vocabulario Internacional de Metrologia (VIM).
+  2. ISO/IEC 17025 - Requisitos gerais para competencia de laboratorios.
+  3. Python Documentation - https://docs.python.org/3/
+  4. ReportLab User Guide - https://www.reportlab.com/docs/reportlab-userguide.pdf
+  5. SQLite Documentation - https://www.sqlite.org/docs.html
+
+C. Contatos
+------------------------------------------------------------------------------
+  Equipe de desenvolvimento:
+    - Gabriel Medeiros
+    - Eduarda Bento Rocha
+    - Vitoria Luiza Pacheco
+    - Joao Pedro Silva Teixeira
+
+  Instituicao:       UniSENAI
+  Empresa parceira:  Schulz S.A.
+  Projeto:           Projeto Aplicado I
+  Data de conclusao: 30/11/2026
+
+==============================================================================
+FIM DA DOCUMENTACAO
+==============================================================================

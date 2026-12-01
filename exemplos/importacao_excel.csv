@@ -1,0 +1,15 @@
+﻿matricula;nome_tecnico;setor;cargo_perfil;codigo_tag;denominacao;fabricante;ordem_servico;data_medicao;temperatura_ambiente;parametro_avaliado;valor_nominal;tolerancia_inferior;tolerancia_superior;medida_1;medida_2;incerteza_expandida_u
+MET-EXCEL-TESTE-001;Jose Alcides Rosa Junior;Metrologia;Metrologista;703.1208;Dispositivo de controle;Não consta;OS-EXCEL-TESTE-001;2026-08-26;20.4;PLANICIDADE_REF;0;0;0.05;0.002167;0.002267;0.002
+MET-EXCEL-TESTE-001;Jose Alcides Rosa Junior;Metrologia;Metrologista;703.1208;Dispositivo de controle;Não consta;OS-EXCEL-TESTE-001;2026-08-26;20.4;ENTRE CENTROS_REF;0;0;0.04;0.0274147;0.0274147;0.002
+MET-EXCEL-TESTE-001;Jose Alcides Rosa Junior;Metrologia;Metrologista;703.1208;Dispositivo de controle;Não consta;OS-EXCEL-TESTE-001;2026-08-26;20.4;62P_DIÂMETRO 1;6.075;-0.01;0.01;6.0787295;6.0787295;0.002
+MET-EXCEL-TESTE-001;Jose Alcides Rosa Junior;Metrologia;Metrologista;703.1208;Dispositivo de controle;Não consta;OS-EXCEL-TESTE-001;2026-08-26;20.4;62P_POSIÇÃO 1;0;0;0.1;0.4295522;0.4295522;0.002
+MET-EXCEL-TESTE-001;Jose Alcides Rosa Junior;Metrologia;Metrologista;703.1208;Dispositivo de controle;Não consta;OS-EXCEL-TESTE-001;2026-08-26;20.4;62P_DIÂMETRO 2;6.075;-0.01;0.01;6.0781314;6.0780314;0.002
+MET-EXCEL-TESTE-001;Jose Alcides Rosa Junior;Metrologia;Metrologista;703.1208;Dispositivo de controle;Não consta;OS-EXCEL-TESTE-001;2026-08-26;20.4;62P_POSIÇÃO 2;0;0;0.1;0.2446114;0.2446114;0.002
+MET-EXCEL-TESTE-001;Jose Alcides Rosa Junior;Metrologia;Metrologista;703.1208;Dispositivo de controle;Não consta;OS-EXCEL-TESTE-001;2026-08-26;20.4;13P_DIÂMETRO 1;16.964;-0.01;0.01;16.9684482;16.9684482;0.002
+MET-EXCEL-TESTE-001;Jose Alcides Rosa Junior;Metrologia;Metrologista;703.1208;Dispositivo de controle;Não consta;OS-EXCEL-TESTE-001;2026-08-26;20.4;13P_POSIÇÃO 1;0;0;0.1;0.9590437;0.9590437;0.002
+MET-EXCEL-TESTE-001;Jose Alcides Rosa Junior;Metrologia;Metrologista;703.1208;Dispositivo de controle;Não consta;OS-EXCEL-TESTE-001;2026-08-26;20.4;13P_DIÂMETRO 2;16.964;-0.01;0.01;16.9698259;16.9698259;0.002
+MET-EXCEL-TESTE-001;Jose Alcides Rosa Junior;Metrologia;Metrologista;703.1208;Dispositivo de controle;Não consta;OS-EXCEL-TESTE-001;2026-08-26;20.4;13P_POSIÇÃO 2;0;0;0.1;0.2355755;0.2355755;0.002
+MET-EXCEL-TESTE-001;Jose Alcides Rosa Junior;Metrologia;Metrologista;703.1208;Dispositivo de controle;Não consta;OS-EXCEL-TESTE-001;2026-08-26;20.4;106P_DIÂMETRO 1;6.345;-0.01;0.01;6.3463135;6.3463135;0.002
+MET-EXCEL-TESTE-001;Jose Alcides Rosa Junior;Metrologia;Metrologista;703.1208;Dispositivo de controle;Não consta;OS-EXCEL-TESTE-001;2026-08-26;20.4;106P_POSIÇÃO 1;0;0;0.1;0.1326897;0.1316897;0.002
+MET-EXCEL-TESTE-001;Jose Alcides Rosa Junior;Metrologia;Metrologista;703.1208;Dispositivo de controle;Não consta;OS-EXCEL-TESTE-001;2026-08-26;20.4;106P_DIÂMETRO 2;6.345;-0.01;0.01;6.3485617;6.3485617;0.002
+MET-EXCEL-TESTE-001;Jose Alcides Rosa Junior;Metrologia;Metrologista;703.1208;Dispositivo de controle;Não consta;OS-EXCEL-TESTE-001;2026-08-26;20.4;106P_POSIÇÃO 2;0;0;0.1;0.867758;0.867758;0.002
