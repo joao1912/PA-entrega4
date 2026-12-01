@@ -78,7 +78,20 @@ Dependências:
 pyinstaller Schulz_Calibracao.spec
 ```
 
-O executável estará em `dist/Schulz_Calibracao/`
+O executável estará em `dist/Schulz_Calibracao/Schulz_Calibracao.exe`.
+Ele precisa da pasta `_internal/` ao lado; distribua a pasta `Schulz_Calibracao` inteira.
+Feche o programa antes de gerar o build de novo, senão o Windows bloqueia a limpeza de `dist/`.
+
+### Testar o executável
+
+| Teste | Entrada | Esperado |
+|-------|---------|----------|
+| APROVADO | TAG `500.008`, OS `OS-2026-8841` | 3 medições, APROVADO |
+| Importar CSV | `exemplos/exemplo_importacao_av04.csv` | 2 importadas |
+| REPROVADO | TAG `TAG-AV04-001`, OS `OS-AV04-001` | REPROVADO |
+| Importar Excel | `exemplos/Planilha do Software com a Calibração do Dispositivo (3).xlsx` + matrícula `TEST-XLSX-01`, setor `Metrologia`, perfil `Metrologista`, OS `OS-XLSX-001`, incerteza `0,002` | 14 importadas |
+
+Passo a passo completo: seção 6.4 de `08_mvp_final_manual.md`. Evidências em `evidencias/`.
 
 ## Testes
 
@@ -86,6 +99,8 @@ O executável estará em `dist/Schulz_Calibracao/`
 python -m testes.teste_classe_medicao
 python -m testes.teste_cadastrar_medicao
 ```
+
+Os testes devem ser executados como módulo (`python -m testes.<nome>`), na raiz do projeto.
 
 ## Notas Importantes
 

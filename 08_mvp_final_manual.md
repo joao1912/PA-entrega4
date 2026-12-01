@@ -565,17 +565,25 @@ Executados manualmente via `07_gerador_certificado.py` sobre o banco de testes:
 | CF04 | Conformidade na classe | nominal 6,075; medidas 6,078/6,080; tol ±0,010 | CONFORME |
 | CF05 | Não conformidade na classe | nominal 6,075; medidas 6,090/6,092; tol ±0,010 | NAO_CONFORME |
 
-### 6.4 Itens ainda não verificados (pendências)
+### 6.4 Roteiro de teste do executável (Windows)
 
-Para fechar a validação antes da entrega, falta executar no Windows:
+O executável fica em `dist/Schulz_Calibracao/Schulz_Calibracao.exe` (na entrega:
+`02_executavel_e_resultados/Schulz_Calibracao/`). Ele depende da pasta `_internal/`
+ao lado dele; para mover o programa, leve a pasta `Schulz_Calibracao` inteira.
+Os dados importados ficam em `%LOCALAPPDATA%\Schulz\schulz_calibracao.db`.
 
-- [ ] Abrir a interface gráfica (`python 09_interface.py`) e importar uma planilha.
-- [ ] Importar uma planilha **Excel** (.xlsx) de ponta a ponta pela interface.
-- [ ] Rodar o **executável** gerado e gerar um certificado por ele.
+| # | Teste | Passos na janela | Resultado esperado |
+|---|-------|------------------|--------------------|
+| T1 | Certificado APROVADO | TAG `500.008`, OS `OS-2026-8841` → Consultar calibração → Gerar certificado PDF | 3 medições, resultado **APROVADO**, PDF gerado |
+| T2 | Importar CSV | Importar planilha → `exemplos/exemplo_importacao_av04.csv` | Importadas 2, Rejeitadas 0. Repetir: Já existentes 2 |
+| T3 | Certificado REPROVADO | TAG `TAG-AV04-001`, OS `OS-AV04-001` → Consultar → Gerar PDF | 2 medições, resultado **REPROVADO**, PDF gerado |
+| T4 | Importar Excel | Importar planilha → `exemplos/Planilha do Software com a Calibração do Dispositivo (3).xlsx` → OK (TAG 703.1208, 14 medições) → informar matrícula `TEST-XLSX-01`, setor `Metrologia`, perfil `Metrologista`, OS `OS-XLSX-001`, incerteza `0,002` → Sim | Importadas 14, Rejeitadas 0 |
+| T5 | Certificado do Excel | TAG `703.1208`, OS `OS-XLSX-001` → Consultar → Gerar PDF | 14 medições, resultado **REPROVADO** |
 
-Observação: a interface e o executável não puderam ser testados no ambiente de
-desenvolvimento usado nesta revisão porque faltava o `tkinter` (pacote
-`python3-tk`) no Linux. No Windows isso não ocorre.
+Verificado no Windows nesta revisão: geração do `.exe` (log com "Build complete!"),
+abertura da janela sem erro de dependência, os 17 scripts de `testes/`, e os
+fluxos T1 a T5 executados pelo mesmo código da interface (módulos `src/`),
+com os PDFs salvos em `resultados_testes/`.
 
 ---
 
@@ -588,8 +596,8 @@ desenvolvimento usado nesta revisão porque faltava o `tkinter` (pacote
 ✅ **Geração de Certificados**: PDF no layout Schulz com parecer APROVADO/REPROVADO  
 ✅ **Banco de Dados**: histórico com integridade referencial (SQLite)  
 ✅ **Interface Gráfica**: implementada em Tkinter (`09_interface.py`)  
-🔶 **Executável Standalone**: configuração pronta (`Schulz_Calibracao.spec`); o `.exe`
-   precisa ser gerado em ambiente Windows (ver seção 5)  
+✅ **Executável Standalone**: `Schulz_Calibracao.exe` gerado no Windows via
+   `Schulz_Calibracao.spec` (ver seção 5)  
 
 ### 7.2 Melhorias Implementadas
 
@@ -605,8 +613,8 @@ desenvolvimento usado nesta revisão porque faltava o `tkinter` (pacote
 |-----------|--------|-----------|
 | Módulo de Ingestão (ETL) | ✅ | 07_gerador_certificado.py + src/csv_etl.py |
 | Gerador de Certificados | ✅ | src/certificate.py (APROVADO/REPROVADO verificados) |
-| Interface Operacional | ✅ código / 🔶 a testar no Windows | 09_interface.py |
-| Executável (.exe Windows) | 🔶 pendente | gerar no Windows via Schulz_Calibracao.spec |
+| Interface Operacional | ✅ | 09_interface.py |
+| Executável (.exe Windows) | ✅ | dist/Schulz_Calibracao/Schulz_Calibracao.exe; log em resultados_testes/ |
 | Documentação | ✅ | Este documento |
 | Testes | ✅ | 17 scripts rodam sem erro; ver seção 6 |
 
